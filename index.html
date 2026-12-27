@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f50">
+  <meta name="description" content="RioAlerta - alertas comunitarios rapidos sobre a subida de rios e enchentes.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>RioAlerta</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RioAlerta, inicio">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>RioAlerta</span>
+    </a>
+    <label class="city-picker">
+      <span>Cidade</span>
+      <select id="citySelect" aria-label="Selecionar cidade">
+        <option value="porto-alegre">Porto Alegre, RS</option>
+        <option value="recife">Recife, PE</option>
+        <option value="manaus">Manaus, AM</option>
+        <option value="sao-paulo">Sao Paulo, SP</option>
+        <option value="brasilia">Brasilia, DF</option>
+      </select>
+    </label>
+    <button id="installButton" class="outline-button" hidden>Instalar app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ALERTA COMUNITARIO</p>
+        <h1>Ajude vizinhos a sair do risco.</h1>
+        <p class="hero-copy">Avise rapidamente quando houver subida repentina da agua ou risco de enchente perto de voce.</p>
+      </div>
+      <div class="emergency-card">
+        <span class="pulse" aria-hidden="true"></span>
+        <div>
+          <small>EMERGENCIA</small>
+          <strong>Defesa Civil</strong>
+        </div>
+        <a href="tel:199" aria-label="Ligar para a Defesa Civil">199</a>
+      </div>
+    </section>
+
+    <section class="status-grid" aria-label="Situacao da cidade">
+      <article class="status-card status-normal">
+        <span class="status-icon" aria-hidden="true">~</span>
+        <div><small>NIVEL DO RIO</small><strong id="riverLevel">Monitorado</strong></div>
+      </article>
+      <article class="status-card status-alert">
+        <span class="status-icon" aria-hidden="true">!</span>
+        <div><small>ALERTAS ATIVOS</small><strong id="activeAlerts">0 na sua area</strong></div>
+      </article>
+      <article class="status-card status-safe">
+        <span class="status-icon" aria-hidden="true">✓</span>
+        <div><small>COMUNIDADE</small><strong id="communityCount">0 relatando</strong></div>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel map-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MAPA DA REGIAO</p><h2>Alertas proximos</h2></div>
+          <button id="locateButton" class="outline-button">Usar minha localização</button>
+        </div>
+        <div id="map" aria-label="Mapa de alertas"></div>
+      </article>
+
+      <aside class="panel alert-panel">
+        <p class="eyebrow">AVISE AGORA</p>
+        <h2>O que esta acontecendo?</h2>
+        <div class="alert-actions">
+          <button class="alert-action danger" data-type="danger">
+            <span aria-hidden="true">⚠</span><span><strong>Risco imediato</strong><small>Saia da area e ligue para o 193/199</small></span>
+          </button>
+          <button class="alert-action rising" data-type="rising">
+            <span aria-hidden="true">↑</span><span><strong>Agua subindo rapido</strong><small>Relatar aumento repentino</small></span>
+          </button>
+          <button class="alert-action blocked" data-type="blocked">
+            <span aria-hidden="true">×</span><span><strong>Rua alagada</strong><small>Passagem com agua ou bloqueada</small></span>
+          </button>
+          <button class="alert-action safe" data-type="safe">
+            <span aria-hidden="true">✓</span><span><strong>Estou seguro</strong><small>Informar que a area esta segura</small></span>
+          </button>
+        </div>
+        <button id="shareLocationButton" class="primary-button">Compartilhar minha localizacao</button>
+      </aside>
+    </section>
+
+    <section class="panel feed-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">TEMPO REAL</p><h2>Ultimos avisos da comunidade</h2></div>
+        <button id="enableNotifications" class="outline-button">Ativar notificacoes</button>
+      </div>
+      <div id="alertFeed" class="alert-feed" aria-live="polite"></div>
+    </section>
+
+    <p class="disclaimer">Os alertas sao relatos comunitarios e podem nao representar informacoes oficiais. Em risco, siga orientacoes da Defesa Civil e do Corpo de Bombeiros.</p>
+  </main>
+
+  <div id="alertModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Fechar">×</button>
+      <p class="eyebrow">NOVO ALERTA</p>
+      <h2 id="modalTitle">Confirmar situacao</h2>
+      <label>Bairro ou referencia
+        <input id="locationReference" type="text" placeholder="Ex.: Rua das Flores, perto da ponte">
+      </label>
+      <label>Detalhes opcionais
+        <textarea id="alertDetails" rows="3" placeholder="Informe o que observar"></textarea>
+      </label>
+      <button id="sendAlert" class="primary-button">Enviar alerta</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
