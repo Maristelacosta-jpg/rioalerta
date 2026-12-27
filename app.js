@@ -13,6 +13,17 @@ const labels = {
   safe: "Area segura"
 };
 
+const portoAlegreNeighborhoods = [
+  { name: "Praia de Belas", note: "Perto da Orla do Guaíba." },
+  { name: "Menino Deus", note: "Próximo à orla." },
+  { name: "Cristal", note: "Às margens do Guaíba." },
+  { name: "Tristeza", note: "Bairro da Zona Sul próximo à água." },
+  { name: "Vila Assunção", note: "Bairro residencial junto ao Guaíba." },
+  { name: "Ipanema", note: "Possui praia de água doce." },
+  { name: "Espírito Santo", note: "Próximo à orla da Zona Sul." },
+  { name: "Guarujá", note: "Região residencial próxima ao Guaíba." }
+];
+
 let selectedType = null;
 let selectedPosition = null;
 let installPrompt = null;
@@ -22,6 +33,21 @@ const savedCity = localStorage.getItem("rioalerta-city");
 if (savedCity && cities[savedCity]) citySelect.value = savedCity;
 
 const map = document.getElementById("map");
+
+function renderNeighborhoods() {
+  const list = document.getElementById("neighborhoodList");
+  list.replaceChildren();
+  for (const neighborhood of portoAlegreNeighborhoods) {
+    const item = document.createElement("article");
+    item.className = "neighborhood-item";
+    const name = document.createElement("strong");
+    name.textContent = neighborhood.name;
+    const note = document.createElement("small");
+    note.textContent = neighborhood.note;
+    item.append(name, note);
+    list.append(item);
+  }
+}
 
 function mapPoint(alert) {
   const city = cities[citySelect.value];
@@ -245,4 +271,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+renderNeighborhoods();
 render();

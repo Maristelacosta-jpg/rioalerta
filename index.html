@@ -46,6 +46,14 @@
       </div>
     </section>
 
+    <section class="panel areas-panel" aria-labelledby="areasTitle">
+      <div class="panel-heading">
+        <div><p class="eyebrow">PORTO ALEGRE · GUAÍBA</p><h2 id="areasTitle">Bairros próximos à orla</h2></div>
+      </div>
+      <div id="neighborhoodList" class="neighborhood-list"></div>
+      <p class="areas-note">Referências de localização fornecidas pela comunidade; não são uma classificação oficial de risco.</p>
+    </section>
+
     <section class="status-grid" aria-label="Situacao da cidade">
       <article class="status-card status-normal">
         <span class="status-icon" aria-hidden="true">~</span>
@@ -108,7 +116,17 @@
       <p class="eyebrow">NOVO ALERTA</p>
       <h2 id="modalTitle">Confirmar situacao</h2>
       <label>Bairro ou referencia
-        <input id="locationReference" type="text" placeholder="Ex.: Rua das Flores, perto da ponte">
+        <input id="locationReference" type="text" list="portoAlegreNeighborhoods" placeholder="Ex.: Praia de Belas, perto da orla">
+        <datalist id="portoAlegreNeighborhoods">
+          <option value="Praia de Belas"></option>
+          <option value="Menino Deus"></option>
+          <option value="Cristal"></option>
+          <option value="Tristeza"></option>
+          <option value="Vila Assunção"></option>
+          <option value="Ipanema"></option>
+          <option value="Espírito Santo"></option>
+          <option value="Guarujá"></option>
+        </datalist>
       </label>
       <label>Detalhes opcionais
         <textarea id="alertDetails" rows="3" placeholder="Informe o que observar"></textarea>

@@ -5,6 +5,7 @@ PWA comunitario para alertar rapidamente sobre riscos de rios e enchentes em var
 ## MVP
 
 - Selecionar diferentes cidades
+- Consultar referências comunitárias de bairros próximos à orla do Guaíba em Porto Alegre
 - Ver alertas em um mapa
 - Relatar risco imediato, agua subindo, rua alagada ou area segura
 - Usar a localizacao do navegador

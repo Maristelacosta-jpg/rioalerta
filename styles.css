@@ -27,6 +27,13 @@ main { max-width: 1400px; margin: auto; padding: 28px 38px 40px; }
 .eyebrow { margin: 0 0 5px; font-size: 10px; font-weight: 850; letter-spacing: 1.8px; color: #4c8a83; }
 .hero h1 { margin: 0; max-width: 680px; color: var(--navy); font-size: clamp(34px, 5vw, 58px); line-height: 1.02; letter-spacing: -2.5px; }
 .hero-copy { max-width: 600px; margin: 10px 0 0; color: #52717a; }
+.areas-panel { margin-bottom: 16px; padding-bottom: 14px; }
+.neighborhood-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; padding: 0 16px; }
+.neighborhood-item { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; }
+.neighborhood-item strong, .neighborhood-item small { display: block; }
+.neighborhood-item strong { color: var(--navy); font-size: 13px; }
+.neighborhood-item small { color: #718887; margin-top: 3px; font-size: 11px; }
+.areas-note { margin: 12px 16px 0; color: #718887; font-size: 11px; }
 .emergency-card { min-width: 245px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: white; border: 1px solid #f2ccc3; border-radius: 16px; padding: 13px; box-shadow: 0 8px 25px #77483212; }
 .emergency-card small, .emergency-card strong { display: block; }
 .emergency-card small { color: var(--red); font-size: 9px; letter-spacing: 1.2px; }
@@ -89,6 +96,7 @@ main { max-width: 1400px; margin: auto; padding: 28px 38px 40px; }
   .hero h1 { letter-spacing: -1.5px; }
   .emergency-card { width: 100%; min-width: 0; }
   .status-grid { grid-template-columns: 1fr; }
+  .neighborhood-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workspace { grid-template-columns: 1fr; }
   #map { height: 360px; }
   .alert-feed { grid-template-columns: 1fr; }
